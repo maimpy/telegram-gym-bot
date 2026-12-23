@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101210" />
+    <title>План тренування</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="screen">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="На початок">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>FORMA<span class="brand-dot">.</span></span>
+        </a>
+        <span class="top-label">ТВІЙ ПЛАН</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ЗАЛИШАЙСЯ В РУСІ</div>
+        <h1 id="page-title">Заплануй<br /><span>тренування.</span></h1>
+        <p>Обери день, час і напрямок —<br class="desktop-break" /> решту зробимо простішою.</p>
+      </section>
+
+      <section class="planner" aria-label="План тренування">
+        <div class="section-heading">
+          <div>
+            <span class="step">01 / ДАТА</span>
+            <h2>Коли йдемо?</h2>
+          </div>
+          <div class="month-nav" aria-label="Навігація календаря">
+            <button id="prev-month" class="nav-button" type="button" aria-label="Попередній місяць">←</button>
+            <button id="next-month" class="nav-button" type="button" aria-label="Наступний місяць">→</button>
+          </div>
+        </div>
+
+        <div class="calendar-card">
+          <div id="month-label" class="month-label" aria-live="polite"></div>
+          <div class="weekdays" aria-hidden="true">
+            <span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>НД</span>
+          </div>
+          <div id="calendar-days" class="calendar-days" role="group" aria-label="Дні місяця"></div>
+          <div class="calendar-foot"><span class="today-dot"></span> Сьогодні</div>
+        </div>
+
+        <div class="section-heading time-heading">
+          <div>
+            <span class="step">02 / ЧАС</span>
+            <h2>Обери годину</h2>
+          </div>
+          <span id="selected-date-label" class="selected-date-label"></span>
+        </div>
+        <div id="time-slots" class="time-grid" role="group" aria-label="Час тренування"></div>
+
+        <div class="section-heading workout-heading">
+          <div>
+            <span class="step">03 / ТРЕНУВАННЯ</span>
+            <h2>На що фокус?</h2>
+          </div>
+          <span class="optional">або вправа</span>
+        </div>
+
+        <div class="focus-chips" aria-label="Групи м’язів">
+          <button type="button" class="focus-chip" data-focus="Груди">Груди</button>
+          <button type="button" class="focus-chip" data-focus="Спина">Спина</button>
+          <button type="button" class="focus-chip" data-focus="Ноги">Ноги</button>
+          <button type="button" class="focus-chip" data-focus="Плечі">Плечі</button>
+          <button type="button" class="focus-chip" data-focus="Руки">Руки</button>
+          <button type="button" class="focus-chip" data-focus="Кор">Кор</button>
+        </div>
+        <label class="workout-input-wrap" for="workout-input">
+          <span class="input-icon" aria-hidden="true">↗</span>
+          <input id="workout-input" type="text" maxlength="100" placeholder="Наприклад, присідання зі штангою" autocomplete="off" />
+          <span id="char-count" class="char-count">0/100</span>
+        </label>
+        <p id="form-error" class="form-error" role="alert"></p>
+
+        <button id="save-button" class="save-button" type="button">
+          <span>Зберегти тренування</span>
+          <span class="save-arrow" aria-hidden="true">↗</span>
+        </button>
+        <p class="save-note"><span aria-hidden="true">✦</span> Твій план уже на крок ближче до результату</p>
+      </section>
+
+      <footer class="footer"><span>FORMA TRAINING PLANNER</span><span>РУХАЙСЯ У СВОЄМУ ТЕМПІ</span></footer>
+    </main>
+  </body>
+</html>
